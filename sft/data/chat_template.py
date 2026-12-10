@@ -85,7 +85,8 @@ def encode_with_trainable_markers(
     )
 
     # Split by role tokens, keeping them as segment starts
-    pattern_str = "|".join(re.escape(t) for t in ALL_ROLE_TOKENS)
+    role_tokens = [ROLE_SYSTEM, ROLE_USER, assistant_prefix]
+    pattern_str = "|".join(re.escape(t) for t in role_tokens)
     role_pattern = re.compile(rf"(?={pattern_str})", re.DOTALL)
     segments = role_pattern.split(input_text)
 
